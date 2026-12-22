@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>One-to-one turns: KEM key lifetimes</title>
+<desc>One time axis. For each member: keys sent ahead while it waits in its peer's turn, each replaced once sent in full; the key the next commit names, sent again beside that commit until the first chunk of the peer's next commit arrives; a thin line while the key is held, ending at a tick when it is deleted. Slanted arrows mark the two arrivals, from sender to receiver: a whole commit reaching the peer (solid) and the peer's first message in the new epoch, which carries the first chunk of the peer's own commit, reaching the committer (dotted).</desc>
+<defs><pattern id="hc" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="5" stroke="#B3B3B3" stroke-width="1.6"/></pattern><pattern id="hk" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5DCAA5" stroke-width="1.6"/></pattern></defs>
+<rect width="760" height="380" fill="#FFFFFF"/>
+<line x1="200.0" y1="82.0" x2="230.0" y2="188.0" stroke="#444444" stroke-width="1.2"/>
+<polygon points="230.0,188.0 224.0,181.4 231.7,179.2" fill="#444444"/>
+<line x1="240.0" y1="188.0" x2="270.0" y2="126.0" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="270.0,126.0 270.1,134.9 262.9,131.5" fill="#444444"/>
+<line x1="330.0" y1="188.0" x2="360.0" y2="82.0" stroke="#444444" stroke-width="1.2"/>
+<polygon points="360.0,82.0 361.7,90.8 354.0,88.6" fill="#444444"/>
+<line x1="370.0" y1="82.0" x2="400.0" y2="146.0" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="400.0,146.0 393.0,140.5 400.2,137.1" fill="#444444"/>
+<line x1="460.0" y1="82.0" x2="490.0" y2="188.0" stroke="#444444" stroke-width="1.2"/>
+<polygon points="490.0,188.0 484.0,181.4 491.7,179.2" fill="#444444"/>
+<line x1="500.0" y1="188.0" x2="530.0" y2="126.0" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="530.0,126.0 530.1,134.9 522.9,131.5" fill="#444444"/>
+<line x1="590.0" y1="188.0" x2="620.0" y2="82.0" stroke="#444444" stroke-width="1.2"/>
+<polygon points="620.0,82.0 621.7,90.8 614.0,88.6" fill="#444444"/>
+<line x1="630.0" y1="82.0" x2="660.0" y2="146.0" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="660.0,146.0 653.0,140.5 660.2,137.1" fill="#444444"/>
+<rect x="120.0" y="70.0" width="80.0" height="12.0" rx="3" fill="#D1D1D1" stroke="#5E5E5E" stroke-width="0.75"/>
+<text x="160.0" y="79.2" font-size="9" font-weight="400" fill="#2C2C2C" text-anchor="middle">C<tspan font-size="6.5" dy="2.2">2</tspan></text>
+<rect x="200.0" y="70.0" width="70.0" height="12.0" rx="3" fill="url(#hc)" stroke="#5E5E5E" stroke-width="0.75"/>
+<rect x="240.0" y="188.0" width="90.0" height="12.0" rx="3" fill="#D1D1D1" stroke="#5E5E5E" stroke-width="0.75"/>
+<text x="285.0" y="197.2" font-size="9" font-weight="400" fill="#2C2C2C" text-anchor="middle">C<tspan font-size="6.5" dy="2.2">3</tspan></text>
+<rect x="330.0" y="188.0" width="70.0" height="12.0" rx="3" fill="url(#hc)" stroke="#5E5E5E" stroke-width="0.75"/>
+<rect x="370.0" y="70.0" width="90.0" height="12.0" rx="3" fill="#D1D1D1" stroke="#5E5E5E" stroke-width="0.75"/>
+<text x="415.0" y="79.2" font-size="9" font-weight="400" fill="#2C2C2C" text-anchor="middle">C<tspan font-size="6.5" dy="2.2">4</tspan></text>
+<rect x="460.0" y="70.0" width="70.0" height="12.0" rx="3" fill="url(#hc)" stroke="#5E5E5E" stroke-width="0.75"/>
+<rect x="500.0" y="188.0" width="90.0" height="12.0" rx="3" fill="#D1D1D1" stroke="#5E5E5E" stroke-width="0.75"/>
+<text x="545.0" y="197.2" font-size="9" font-weight="400" fill="#2C2C2C" text-anchor="middle">C<tspan font-size="6.5" dy="2.2">5</tspan></text>
+<rect x="590.0" y="188.0" width="70.0" height="12.0" rx="3" fill="url(#hc)" stroke="#5E5E5E" stroke-width="0.75"/>
+<line x1="120.0" y1="102.0" x2="200.0" y2="102.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="200.0" y="96.0" width="70.0" height="12.0" rx="3" fill="url(#hk)" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="270.0" y1="102.0" x2="530.0" y2="102.0" stroke="#0F6E56" stroke-width="2"/>
+<line x1="530.0" y1="97.0" x2="530.0" y2="107.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="530.0" y="96.0" width="28.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<rect x="558.0" y="96.0" width="28.0" height="12.0" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="586.0" y1="102.0" x2="740.0" y2="102.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="270.0" y="112.0" width="26.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<rect x="296.0" y="112.0" width="26.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<rect x="322.0" y="112.0" width="26.0" height="12.0" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="348.0" y1="118.0" x2="460.0" y2="118.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="460.0" y="112.0" width="70.0" height="12.0" rx="3" fill="url(#hk)" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="530.0" y1="118.0" x2="740.0" y2="118.0" stroke="#0F6E56" stroke-width="2"/>
+<line x1="120.0" y1="154.0" x2="400.0" y2="154.0" stroke="#0F6E56" stroke-width="2"/>
+<line x1="400.0" y1="149.0" x2="400.0" y2="159.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="400.0" y="148.0" width="26.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<rect x="426.0" y="148.0" width="26.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<rect x="452.0" y="148.0" width="26.0" height="12.0" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="478.0" y1="154.0" x2="590.0" y2="154.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="590.0" y="148.0" width="70.0" height="12.0" rx="3" fill="url(#hk)" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="660.0" y1="154.0" x2="740.0" y2="154.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="120.0" y="164.0" width="28.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<rect x="148.0" y="164.0" width="28.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<rect x="176.0" y="164.0" width="28.0" height="12.0" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="204.0" y1="170.0" x2="330.0" y2="170.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="330.0" y="164.0" width="70.0" height="12.0" rx="3" fill="url(#hk)" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="400.0" y1="170.0" x2="660.0" y2="170.0" stroke="#0F6E56" stroke-width="2"/>
+<line x1="660.0" y1="165.0" x2="660.0" y2="175.0" stroke="#0F6E56" stroke-width="2"/>
+<rect x="660.0" y="164.0" width="28.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<rect x="688.0" y="164.0" width="28.0" height="12.0" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+<line x1="230.0" y1="186.0" x2="230.0" y2="202.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="360.0" y1="68.0" x2="360.0" y2="84.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="490.0" y1="186.0" x2="490.0" y2="202.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="620.0" y1="68.0" x2="620.0" y2="84.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="270.0" y1="84.0" x2="270.0" y2="94.0" stroke="#9A9A9A" stroke-width="0.8" stroke-dasharray="1 2"/>
+<line x1="270.0" y1="68.0" x2="270.0" y2="84.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="270.0" y1="94.0" x2="270.0" y2="126.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="530.0" y1="84.0" x2="530.0" y2="94.0" stroke="#9A9A9A" stroke-width="0.8" stroke-dasharray="1 2"/>
+<line x1="530.0" y1="68.0" x2="530.0" y2="84.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="530.0" y1="94.0" x2="530.0" y2="126.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="400.0" y1="178.0" x2="400.0" y2="186.0" stroke="#9A9A9A" stroke-width="0.8" stroke-dasharray="1 2"/>
+<line x1="400.0" y1="186.0" x2="400.0" y2="202.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="400.0" y1="146.0" x2="400.0" y2="178.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="660.0" y1="178.0" x2="660.0" y2="186.0" stroke="#9A9A9A" stroke-width="0.8" stroke-dasharray="1 2"/>
+<line x1="660.0" y1="186.0" x2="660.0" y2="202.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="660.0" y1="146.0" x2="660.0" y2="178.0" stroke="#444444" stroke-width="1.6"/>
+<text x="20.0" y="76.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">Alice’s commits</text>
+<text x="20.0" y="110.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">Alice’s K</text>
+<text x="20.0" y="162.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">Bob’s K</text>
+<text x="20.0" y="194.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">Bob’s commits</text>
+<rect x="20.0" y="226.0" width="22.0" height="12.0" rx="3" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.75" stroke-dasharray="3 2"/>
+<text x="48.0" y="232.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">K sent ahead in full, then replaced</text>
+<rect x="330.0" y="226.0" width="22.0" height="12.0" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+<text x="358.0" y="232.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">the K the next commit names: here, the newest sent in full</text>
+<rect x="20.0" y="248.0" width="22.0" height="12.0" rx="3" fill="url(#hk)" stroke="#0F6E56" stroke-width="0.75"/>
+<text x="48.0" y="254.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">the named K, sent again beside the commit</text>
+<line x1="330.0" y1="254.0" x2="352.0" y2="254.0" stroke="#0F6E56" stroke-width="2"/>
+<line x1="352.0" y1="249.0" x2="352.0" y2="259.0" stroke="#0F6E56" stroke-width="2"/>
+<text x="358.0" y="254.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">held, not being sent; deleted at the tick</text>
+<rect x="20.0" y="270.0" width="10.0" height="12.0" rx="2" fill="#D1D1D1" stroke="#5E5E5E" stroke-width="0.75"/>
+<rect x="32.0" y="270.0" width="10.0" height="12.0" rx="2" fill="url(#hc)" stroke="#5E5E5E" stroke-width="0.75"/>
+<text x="48.0" y="276.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">a commit: full copy, then further chunks</text>
+<line x1="330.0" y1="282.0" x2="352.0" y2="270.0" stroke="#444444" stroke-width="1.2"/>
+<polygon points="352.0,270.0 346.9,277.3 343.1,270.3" fill="#444444"/>
+<text x="358.0" y="276.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">the whole commit arrives; the peer can now commit</text>
+<line x1="20.0" y1="304.0" x2="42.0" y2="292.0" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="42.0,292.0 36.9,299.3 33.1,292.3" fill="#444444"/>
+<text x="48.0" y="298.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">the peer’s first message in the new epoch, with its commit’s first chunk, arrives</text>
+<line x1="26.0" y1="312.0" x2="26.0" y2="328.0" stroke="#444444" stroke-width="1.6"/>
+<line x1="36.0" y1="312.0" x2="36.0" y2="328.0" stroke="#444444" stroke-width="1.6"/>
+<text x="48.0" y="320.0" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">where an arrow ends: the rows its arrival changes</text>
+<text x="20.0" y="348.0" font-size="12" font-weight="400" fill="#5E5E5E" text-anchor="start" dominant-baseline="central">A member sends keys ahead while it waits in its peer’s turn, and replaces each once it is sent in full. Its commit names</text>
+<text x="20.0" y="364.0" font-size="12" font-weight="400" fill="#5E5E5E" text-anchor="start" dominant-baseline="central">one; that K stops at the first chunk of the peer’s next commit, which shows the peer holds it. Time runs left to right.</text>
+</svg>

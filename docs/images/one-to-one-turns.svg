@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 776" width="760" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>One-to-one turns: commits, arrivals and epochs</title>
+<desc>Two lanes, Alice and Bob, with time running downward. Each lane is shaded by the epoch its member sends in. Each commit Ce leaves epoch e and crosses as a band of chunks sealed under e; a solid arrow marks the whole commit arriving, after which the peer applies it; a dotted arrow, tagged with its epoch, marks the peer's first message in the new epoch, which carries the first chunk of the peer's own commit, arriving at the committer, which then applies the commit it sent. A bracket marks one healing round trip for Alice.</desc>
+<rect width="760" height="776" fill="#FFFFFF"/>
+<text x="270.0" y="44.0" font-size="13" font-weight="600" fill="#2C2C2C" text-anchor="middle" dominant-baseline="central">Alice</text>
+<text x="490.0" y="44.0" font-size="13" font-weight="600" fill="#2C2C2C" text-anchor="middle" dominant-baseline="central">Bob</text>
+<rect x="261.0" y="84.0" width="18.0" height="131.2" rx="0" fill="#ECEAFD" stroke="#534AB7" stroke-width="0.5"/>
+<text x="270.0" y="94.0" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e2</text>
+<rect x="261.0" y="215.2" width="18.0" height="73.8" rx="0" fill="#C9C5F3" stroke="#534AB7" stroke-width="0.5"/>
+<text x="270.0" y="225.2" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e3</text>
+<rect x="261.0" y="289.0" width="18.0" height="139.4" rx="0" fill="#ECEAFD" stroke="#534AB7" stroke-width="0.5"/>
+<text x="270.0" y="299.0" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e4</text>
+<rect x="261.0" y="428.4" width="18.0" height="73.8" rx="0" fill="#C9C5F3" stroke="#534AB7" stroke-width="0.5"/>
+<text x="270.0" y="438.4" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e5</text>
+<rect x="261.0" y="502.2" width="18.0" height="98.4" rx="0" fill="#ECEAFD" stroke="#534AB7" stroke-width="0.5"/>
+<text x="270.0" y="512.2" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e6</text>
+<rect x="481.0" y="84.0" width="18.0" height="98.4" rx="0" fill="#ECEAFD" stroke="#534AB7" stroke-width="0.5"/>
+<text x="490.0" y="94.0" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e2</text>
+<rect x="481.0" y="182.4" width="18.0" height="139.4" rx="0" fill="#C9C5F3" stroke="#534AB7" stroke-width="0.5"/>
+<text x="490.0" y="192.4" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e3</text>
+<rect x="481.0" y="321.8" width="18.0" height="73.8" rx="0" fill="#ECEAFD" stroke="#534AB7" stroke-width="0.5"/>
+<text x="490.0" y="331.8" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e4</text>
+<rect x="481.0" y="395.6" width="18.0" height="139.4" rx="0" fill="#C9C5F3" stroke="#534AB7" stroke-width="0.5"/>
+<text x="490.0" y="405.6" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e5</text>
+<rect x="481.0" y="535.0" width="18.0" height="65.6" rx="0" fill="#ECEAFD" stroke="#534AB7" stroke-width="0.5"/>
+<text x="490.0" y="545.0" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e6</text>
+<polygon points="279,92.2 279,157.8 481,182.4 481,116.8" fill="#D1D1D1" fill-opacity="0.75" stroke="#5E5E5E" stroke-width="0.75"/>
+<text x="380.0" y="142.8" font-size="10" font-weight="400" fill="#2C2C2C" text-anchor="middle">C<tspan font-size="7.2" dy="2.5">2</tspan><tspan dy="-2.5">, sent in e2</tspan></text>
+<polygon points="481,190.6 481,264.4 279,289.0 279,215.2" fill="#D1D1D1" fill-opacity="0.75" stroke="none"/>
+<text x="380.0" y="245.3" font-size="10" font-weight="400" fill="#2C2C2C" text-anchor="middle">C<tspan font-size="7.2" dy="2.5">3</tspan><tspan dy="-2.5">, sent in e3</tspan></text>
+<polygon points="279,297.2 279,371.0 481,395.6 481,321.8" fill="#D1D1D1" fill-opacity="0.75" stroke="none"/>
+<text x="380.0" y="351.9" font-size="10" font-weight="400" fill="#2C2C2C" text-anchor="middle">C<tspan font-size="7.2" dy="2.5">4</tspan><tspan dy="-2.5">, sent in e4</tspan></text>
+<polygon points="481,403.8 481,477.6 279,502.2 279,428.4" fill="#D1D1D1" fill-opacity="0.75" stroke="none"/>
+<text x="380.0" y="458.5" font-size="10" font-weight="400" fill="#2C2C2C" text-anchor="middle">C<tspan font-size="7.2" dy="2.5">5</tspan><tspan dy="-2.5">, sent in e5</tspan></text>
+<line x1="279.0" y1="157.8" x2="481.0" y2="182.4" stroke="#444444" stroke-width="1.2"/>
+<polygon points="481.0,182.4 472.6,185.4 473.5,177.5" fill="#444444"/>
+<line x1="481.0" y1="190.6" x2="279.0" y2="215.2" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="279.0,215.2 286.5,210.3 287.4,218.2" fill="#444444"/>
+<rect x="371.0" y="188.9" width="18.0" height="12.0" rx="2" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="380.0" y="194.9" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e3</text>
+<line x1="481.0" y1="264.4" x2="279.0" y2="289.0" stroke="#444444" stroke-width="1.2"/>
+<polygon points="279.0,289.0 286.5,284.1 287.4,292.0" fill="#444444"/>
+<line x1="279.0" y1="297.2" x2="481.0" y2="321.8" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="481.0,321.8 472.6,324.8 473.5,316.9" fill="#444444"/>
+<rect x="371.0" y="295.5" width="18.0" height="12.0" rx="2" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="380.0" y="301.5" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e4</text>
+<line x1="279.0" y1="371.0" x2="481.0" y2="395.6" stroke="#444444" stroke-width="1.2"/>
+<polygon points="481.0,395.6 472.6,398.6 473.5,390.7" fill="#444444"/>
+<line x1="481.0" y1="403.8" x2="279.0" y2="428.4" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="279.0,428.4 286.5,423.5 287.4,431.4" fill="#444444"/>
+<rect x="371.0" y="402.1" width="18.0" height="12.0" rx="2" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="380.0" y="408.1" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e5</text>
+<line x1="481.0" y1="477.6" x2="279.0" y2="502.2" stroke="#444444" stroke-width="1.2"/>
+<polygon points="279.0,502.2 286.5,497.3 287.4,505.2" fill="#444444"/>
+<line x1="279.0" y1="510.4" x2="481.0" y2="535.0" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="481.0,535.0 472.6,538.0 473.5,530.1" fill="#444444"/>
+<rect x="371.0" y="508.7" width="18.0" height="12.0" rx="2" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="380.0" y="514.7" font-size="9" font-weight="400" fill="#26215C" text-anchor="middle" dominant-baseline="central">e6</text>
+<text x="253.0" y="96.0" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="end">commits C<tspan font-size="7.9" dy="2.8">2</tspan></text>
+<text x="253.0" y="219.0" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="end">applies C<tspan font-size="7.9" dy="2.8">2</tspan></text>
+<text x="253.0" y="290.5" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="end">applies C<tspan font-size="7.9" dy="2.8">3</tspan></text>
+<text x="253.0" y="303.5" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="end">commits C<tspan font-size="7.9" dy="2.8">4</tspan></text>
+<text x="253.0" y="432.2" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="end">applies C<tspan font-size="7.9" dy="2.8">4</tspan></text>
+<text x="253.0" y="506.1" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="end">applies C<tspan font-size="7.9" dy="2.8">5</tspan></text>
+<text x="507.0" y="183.8" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="start">applies C<tspan font-size="7.9" dy="2.8">2</tspan></text>
+<text x="507.0" y="196.8" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="start">commits C<tspan font-size="7.9" dy="2.8">3</tspan></text>
+<text x="507.0" y="325.7" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="start">applies C<tspan font-size="7.9" dy="2.8">3</tspan></text>
+<text x="507.0" y="397.1" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="start">applies C<tspan font-size="7.9" dy="2.8">4</tspan></text>
+<text x="507.0" y="410.1" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="start">commits C<tspan font-size="7.9" dy="2.8">5</tspan></text>
+<text x="507.0" y="538.9" font-size="11" font-weight="400" fill="#5E5E5E" text-anchor="start">applies C<tspan font-size="7.9" dy="2.8">5</tspan></text>
+<path d="M148 297.2 L140 297.2 L140 428.4 L148 428.4" fill="none" stroke="#444444" stroke-width="1.2"/>
+<text x="130.0" y="362.8" font-size="11" font-weight="400" fill="#2C2C2C" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 130 362.8)">healing round trip for Alice</text>
+<rect x="20.0" y="622.6" width="18.0" height="12.0" rx="0" fill="#ECEAFD" stroke="#534AB7" stroke-width="0.5"/>
+<rect x="38.0" y="622.6" width="18.0" height="12.0" rx="0" fill="#C9C5F3" stroke="#534AB7" stroke-width="0.5"/>
+<text x="64.0" y="628.6" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">the epoch a member sends in</text>
+<polygon points="20,644.6 20,656.6 56,662.6 56,650.6" fill="#D1D1D1" fill-opacity="0.75" stroke="#5E5E5E" stroke-width="0.75"/>
+<text x="64.0" y="657.8" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start">commit C<tspan font-size="8.5" dy="3">e</tspan><tspan dy="-3"> (5.0 kB with its signature) leaves epoch e, and crosses in chunks sealed under e</tspan></text>
+<line x1="22.0" y1="682.6" x2="54.0" y2="670.6" stroke="#444444" stroke-width="1.2"/>
+<polygon points="54.0,670.6 47.9,677.2 45.1,669.7" fill="#444444"/>
+<text x="64.0" y="676.6" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">the whole commit arrives: the peer applies it, and commits with its next message</text>
+<line x1="22.0" y1="704.6" x2="54.0" y2="692.6" stroke="#444444" stroke-width="1.2" stroke-dasharray="2 2"/>
+<polygon points="54.0,692.6 47.9,699.2 45.1,691.7" fill="#444444"/>
+<text x="64.0" y="698.6" font-size="12" font-weight="400" fill="#2C2C2C" text-anchor="start" dominant-baseline="central">the peer’s first message in the new epoch, with its commit’s first chunk: the committer applies its own</text>
+<text x="20.0" y="726.6" font-size="12" font-weight="400" fill="#5E5E5E" text-anchor="start" dominant-baseline="central">Time runs downward; arrows slant by the time a message takes to arrive. Epochs change only at these two arrivals.</text>
+<text x="20.0" y="742.6" font-size="12" font-weight="400" fill="#5E5E5E" text-anchor="start" dominant-baseline="central">A committer can already receive in the epoch its commit leads to, and a member that applies its peer’s commit keeps</text>
+<text x="20.0" y="758.6" font-size="12" font-weight="400" fill="#5E5E5E" text-anchor="start" dominant-baseline="central">the old epoch until the peer is heard in the new one. The initiator, Alice, commits in even epochs. Here each K arrived ahead.</text>
+</svg>

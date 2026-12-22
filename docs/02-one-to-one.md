@@ -65,6 +65,7 @@ alongside the `GroupSecrets` before we apply HPKE.
 struct {
     CipherSuite cipher_suite;
     opaque seed<V>;
+    SlimKeyPackageRef initiator;   /* Alice's published keyPackage */
     GroupSecrets group_secrets;
     GroupInfo group_info;          /* leaves by reference */
 } WelcomeBody;
@@ -96,9 +97,11 @@ group_id = RefHash("MLS 1.0 one-to-one Group ID", GroupIdInput)
 RefHash is as specified in RFC 9420 §5.2; SlimKeyPackageRef is the reference
 SlimMLS defines for a SlimKeyPackage.
 
-On opening a welcome in this format and verifying that the seed produces the
-matching groupId, the recipient can verify that the sender intends this group
-to operate in this 1:1 mode.
+On opening a welcome in this format, Bob fetches the keyPackage that the initiator 
+field refers to, and verifies its leaf matches Alice's leaf in this group.
+Bob then derives the groupId from the seed, initiator,
+and the reference to his own keyPackage that the welcome was encrypted to.
+If it matches, he knows that the sender intends this group to operate in this 1:1 mode, between these two keyPackages.
 
 ### Committing new keys
 
@@ -143,18 +146,21 @@ type, and a key index.
       (and **S** if need be), and send them. Once Alice has sent **K** in full, Alice
       can generate a new **K'** (and **S'**) and send that instead,
       narrowing the compromise window
-2. Once Alice receives all of Bob's commit, she can generate her commit, **C**,
-   for *e+1*, committing to some **K'** (optionally **S'**) among those she's sent in full or in part.
-   She prioritizes putting a full copy of **C** on the wire, then iterates through
-   sending **C**, **S**, and **K**.
-   * On receiving any envelope sealed under the *e+1* header key, Bob knows that Alice
-     has received all of his prior commit. Bob can now start transmitting his **K**
+2. Once Alice receives all of Bob's commit and the **K** it references,
+    she can generate her commit, **C**,
+    for *e+1*, committing to some **K'** (optionally **S'**) among those she's sent in full or in part.
+    She prioritizes putting a full copy of **C** on the wire, then iterates through
+    sending **C**, **S**, and **K**.
+   * On receiving any chunk of Alice's **C** for *e+1*, Bob knows that Alice
+     has received all of his prior commit and **K**. Bob can now start transmitting his **K**
      ahead of his next commit.
    * On receiving **C**, Bob can match it to any **K**, **S** he's already received
-   * Bob can commit once he's received and verified **C**, and received **K** and **S**.
+   * Bob can commit with the next message, once he's received and verified **C**, and received **K** and **S**.
 
 
-![The window in which each commit and each KEM key is sent, how long each key is held, and when each commit's new secret comes into use](images/one-to-one-turns.svg)
+![Alice and Bob's turns: each commit crossing in chunks, the two arrivals that change epochs, and the epoch each member is in](images/one-to-one-turns.svg)
+
+![When each KEM key is sent ahead, replaced, named by a commit, sent until the first chunk of the peer's next commit arrives, and deleted](images/one-to-one-keys.svg)
 
 
 ### Closing an epoch
@@ -170,7 +176,7 @@ only two members implicit auth is sufficient.
 
 ### Enclosing Chunks
 
-The chunking and enclosing mechanism is described in [Envelope](04-envelope.md).
+The chunking and enclosing mechanism is described in Envelope (in progress).
 
 ### Header encryption
 
@@ -188,7 +194,7 @@ public key 1,184.
 | Welcome                                             | 5.2 kB         | no       |
 | Commit with a new signature key (e.g. first round)  | 8.3 kB         | yes      |
 | Commit with the same key                            | 5.0 kB         | yes      |
-| Application message                                 | 93 B + text    | no       | 
+| Application message                                 | ~150 B + text  | no       | 
 
 We're able to reach these sizes by leaving out two KEM public keys.
 The committer's new leaf key is sent separately, ideally ahead of the commit.
