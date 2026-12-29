@@ -25,7 +25,7 @@ for other optimizations, which warrant an independent draft.
 
 - Sessions (in progress)
 - [One-to-one sessions](docs/02-one-to-one.md)
-- Sending groups (in progress)
+- [Sending groups](docs/03-sending-groups.md)
   - Fixed roster (in progress)
   - Incorporating updates (in progress)
 - Envelope: header encryption and chunked objects (in progress)
