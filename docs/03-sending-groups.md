@@ -113,4 +113,6 @@ group_id = RefHash("draft-mls-sending-group", SendingGroupIDInput)
 ```
 
 Where the bundle ID comes from is up to the roster extension. See
-Fixed roster (in progress).
+[Closed roster](03a-closed-roster.md).
+
+We leave room for other kinds of roster rules, but initially we define a closed roster.

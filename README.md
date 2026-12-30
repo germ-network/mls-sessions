@@ -12,7 +12,7 @@ We depend on the [Slim MLS](https://datatracker.ietf.org/doc/draft-robert-mls-sl
 draft to reduce some duplication and allow us to transmit large object out of
 band.
 
-We have a general scheme for sending messages among a fixed roster using 
+We have a general scheme for sending messages among a closed roster using 
 MLS groups exclusively for each member. This is a development of the 
 [Distributed MLS draft](https://datatracker.ietf.org/doc/draft-xue-distributed-mls/)
 and will inform changes to it.
@@ -26,7 +26,7 @@ for other optimizations, which warrant an independent draft.
 - Sessions (in progress)
 - [One-to-one sessions](docs/02-one-to-one.md)
 - [Sending groups](docs/03-sending-groups.md)
-  - Fixed roster (in progress)
+  - [Closed roster](docs/03a-closed-roster.md)
   - Incorporating updates (in progress)
 - Envelope: header encryption and chunked objects (in progress)
 - Changes to MLS and SlimMLS (in progress)
