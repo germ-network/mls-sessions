@@ -27,7 +27,7 @@ for other optimizations, which warrant an independent draft.
 - [One-to-one sessions](docs/02-one-to-one.md)
 - [Sending groups](docs/03-sending-groups.md)
   - [Closed roster](docs/03a-closed-roster.md)
-  - Incorporating updates (in progress)
+  - [Incorporating updates](docs/03b-incorporating-updates.md)
 - Envelope: header encryption and chunked objects (in progress)
 - Changes to MLS and SlimMLS (in progress)
 
