@@ -13,7 +13,7 @@ initiator. Members take turns committing to the group.
 - Post compromise security at a cadence driven by message exchange
 - No explicit signaling, implicit and cryptographically backed ack from use
   of transmitted key material
-- Header encryption so that wire formats are cryptographically indistinguishable
+- Header encryption so that envelopes don't reveal MLS metadata
 - Application flexibility about how much key material we can send with each message
 
 ## Concept
@@ -44,7 +44,7 @@ The two participants must take turns committing.
 ### Session creation
 
 We assume the existence of an oracle for a keyPackage for every
-credential.
+credential. Per the SlimMLS draft, this must be in the SlimKeyPackage format.
 
 Alice creates a session for Bob by:
 - creating a new MLS group, using the same leafNode that she currently has posted
@@ -57,32 +57,20 @@ Alice can then generate a Welcome for Bob.
 
 This gets our welcome down to ~5 kB with our target ciphersuite.
 
-Welcomes already contain an HPKE encrypted `GroupSecrets` inside of an MLS 
-envelope. We want to enclose application data within
-HPKE without incurring a second PQ CT, so we place the application data
-alongside the `GroupSecrets` before we apply HPKE.
+The Welcome is sent as a wrapped Welcome, described in [Envelope](04-envelope.md#the-welcome-envelope).
+
+The GroupContext conveys two fields that the joiner needs:
+* the seed value, so they can check the correct derivation of the group Id
+* the keyPackage reference for the creator's posted keyPackage that has the same
+  leafnode
 ```
 struct {
-    CipherSuite cipher_suite;
     opaque seed<V>;
     SlimKeyPackageRef initiator;   /* Alice's published keyPackage */
-    GroupSecrets group_secrets;
-    GroupInfo group_info;          /* leaves by reference */
-} WelcomeBody;
-
-struct {
-    WelcomeBody body;
-    opaque application_data<V>;    /* opaque to MLS */
-} WrappedWelcomeContent;
-
-struct {
-    opaque kem_output<V>;
-    opaque ciphertext<V>;          /* HPKE seal of WrappedWelcomeContent */
-} WrappedWelcome;
+} OneToOneData;                    /* 1:1 component data, in the GroupContext */
 ```
 
-We bind the group to the members by transmitting a seed value, and deriving
-the groupId from the seed and both participants:
+The group ID is derived from the seed and both members' keyPackages:
 
 ```
 struct {
@@ -98,7 +86,7 @@ RefHash is as specified in RFC 9420 §5.2; SlimKeyPackageRef is the reference
 SlimMLS defines for a SlimKeyPackage.
 
 On opening a welcome in this format, Bob fetches the keyPackage that the initiator 
-field refers to, and verifies its leaf matches Alice's leaf in this group.
+field of the group's 1:1 component data refers to, and verifies its leaf matches Alice's leaf in this group.
 Bob then derives the groupId from the seed, initiator,
 and the reference to his own keyPackage that the welcome was encrypted to.
 If it matches, he knows that the sender intends this group to operate in this 1:1 mode, between these two keyPackages.
@@ -165,8 +153,8 @@ type, and a key index.
 
 ### Closing an epoch
 
-Every envelope carries (inside of header encryption) the last generation the
-sender used in the previous epoch.
+Every application message carries, as its `authenticated_data`, the number of
+application messages the sender used in the previous epoch.
 
 ### Application messages
 
@@ -176,12 +164,12 @@ only two members implicit auth is sufficient.
 
 ### Enclosing Chunks
 
-The chunking and enclosing mechanism is described in Envelope (in progress).
+The chunking and enclosing mechanism is described in [Envelope](04-envelope.md#chunked-objects).
 
 ### Header encryption
 
 We want to hide the MLS message metadata, so we apply an outer AEAD to all our
-messages, using a header key derived from the epoch of the message.
+messages, using a header key derived from the epoch the sender is sending in.
 
 ### Sizing
 
@@ -213,5 +201,5 @@ RFC 9420 or the SlimMLS draft:
 |---------------------------------------------|-----------------------------------------------------------|
 | Sending from the previous epoch after creating a commit    | RFC 9420 §15.2: a committer applies its commit before encrypting any new application message |
 | Unsigned application messages               | SlimMLS §9.2: the signature is present whenever the content is an application message |
-| Applying HPKE to `GroupSecrets` + application data  | MLS Message containing HPKE-encrypted `GroupSecrets`              |
-| HPKE context of a single-signature commit   | Unresolved in SlimMLS §9.4 draft 1
+| Applying HPKE to `GroupSecrets` + encrypted GroupInfo  | MLS Message containing HPKE-encrypted `GroupSecrets`              |
+| HPKE context of a single-signature commit   | Unresolved in SlimMLS §9.4 draft 1 |

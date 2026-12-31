@@ -28,7 +28,7 @@ for other optimizations, which warrant an independent draft.
 - [Sending groups](docs/03-sending-groups.md)
   - [Closed roster](docs/03a-closed-roster.md)
   - [Incorporating updates](docs/03b-incorporating-updates.md)
-- Envelope: header encryption and chunked objects (in progress)
+- [Envelope: header encryption and chunked objects](docs/04-envelope.md)
 - Changes to MLS and SlimMLS (in progress)
 
 ## Specifications
