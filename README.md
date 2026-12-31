@@ -23,13 +23,12 @@ for other optimizations, which warrant an independent draft.
 
 ## Design documents
 
-- Sessions (in progress)
+- [Sessions](docs/01-sessions.md)
 - [One-to-one sessions](docs/02-one-to-one.md)
 - [Sending groups](docs/03-sending-groups.md)
   - [Closed roster](docs/03a-closed-roster.md)
   - [Incorporating updates](docs/03b-incorporating-updates.md)
 - [Envelope: header encryption and chunked objects](docs/04-envelope.md)
-- Changes to MLS and SlimMLS (in progress)
 
 ## Specifications
 
