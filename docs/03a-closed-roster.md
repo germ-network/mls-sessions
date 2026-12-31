@@ -78,7 +78,12 @@ members according to some policy. We take a simple, bounded commutativity policy
   * E.g. if Bob removes Alice, and Charlie observes this after observing Alice remove Bob,
     Charlie keeps Alice in their group.
   * If Dawn observed the removals in the opposite order, and removed Alice instead of Bob,
-    Charlie can follow Dawn's removal of Alice when Charlie observes it.
+    Charlie follows Dawn's removal of Alice when Charlie observes it, and must before
+    importing from Dawn.
+
+Because importing introduces a causal dependency across groups,
+a member must follow the removals made in that group up to that epoch or earlier
+before importing a secret from that epoch.
 
 Members normally converge on an agreed upon set of contracted roster. In some
 pathological cases with multiple concurrent removals, members may end up in disjoint sets. 

@@ -26,8 +26,9 @@ header_key(sender) = ExpandWithLabel(header_secret, "header key",
                                      sender_leaf_index, AEAD.Nk)
 ```
 
-Use of a header key from an epoch is the first confirmation that the sender
-has entered that epoch.
+In a 1:1 group, use of a header key from an epoch is the first confirmation that the sender
+has entered that epoch. An envelope carrying chunks of a commit necessarily has
+to use the header key of the epoch that commit leaves.
 
 ### The Welcome envelope
 

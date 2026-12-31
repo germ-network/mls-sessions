@@ -119,6 +119,15 @@ A receiver looks up the PSK by seat and epoch and epoch_authenticator.
 A member may receive multiple broadcasts before incorporating. They only need
 to incorporate the secret from the newest broadcast.
 
+## Ratcheting Distributed State
+Receipt of this secret-incorporating commit ack's receipt of the source epoch.
+It's each sender's responsibility to track which commits of theirs haven't
+yet been ack'd and to keep sending them until ack'd.
+
+Since the KEM key is packaged separately from the commit, the sender can stop
+sending it to a recipient when the recipient has returned a commit that has copied
+that KEM key (or a newer one) with a LeafReplacement (or LeafAdd).
+
 ## Creating a sending group from copied leaves
 
 We need an additional operation for copying leaves when creating a group,
