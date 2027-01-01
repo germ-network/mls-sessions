@@ -79,15 +79,40 @@ commit in their sending groups.
 
 ### Sending Group Construction
 
-The owner creates the group, and consequently occupies leaf 0.
-The other members are there to receive; they answer in their own groups.
+The owner creates the group, and occupies leaf 0. Within this group,
+other members only receive messages from the owner. They use their own
+sending group to answer.
 
-Groups can be created lazily. A member Alice can process leafNode updates from other members in their sending groups before creating
+Groups can be created lazily. A member Alice can process leafNode updates from 
+other members in their sending groups before creating
 Alice's sending group when needed.
 
 Alice should construct her group with the latest leafNode for each
 seat, falling back to a keyPackage if they don't have a leafNode
-they can copy.
+they can copy. Alice adds everyone in her first commit. Per RFC 9420,
+updating her path is optional, it would increase the size of the welcome.
+
+Epoch 1 counts as Alice's first broadcast. Her leafnode in epoch 1, whether or
+not it was updated here, counts as the first leafNode that others can copy,
+taking precedence over fetching a keyPackage from the oracle.
+
+#### Joining
+
+To verify the tree, a joiner needs the signature, signature key, and credential
+of every leafNode. SlimMLS packages these as references, and they mostly 
+don't need to transit the wire with the Welcome:
+
+* copied leafNodes can be copied from that member's own group. 
+* keyPackage leafNodes can be copied from the keyPackage oracle, which should
+  serve a look-back window of published keyPackages.
+* If the owner's first commit updated their path, that leafNode does need to be
+  transmitted with the Welcome
+
+To keep the welcome size down, when creating a group, Alice should use a leafNode
+for herself from a published keyPackage of her own, so that others can fetch it
+from the oracle rather than transmit it over the wire.
+
+The application can choose whether or not to replace this leafNode in the first commit.
 
 #### Sending Group Extension
 An MLS group declares it is a sending group in a bundle

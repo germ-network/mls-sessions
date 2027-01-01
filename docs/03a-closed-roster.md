@@ -92,5 +92,37 @@ A removal is effected either as a commit of a removal, or can be implicit in
 the first epoch by skipping that member when adding. Other members should treat
 this as a removal.
 
+When Bob sees that a member he hasn't removed has removed him, he should stop
+committing and sending application messages. We don't rely on Bob continuing
+to send his already constructed commits, which other users may need to depend on.
+
+E.g. If Charlie imported a secret from Bob's group and Dawn never receives that
+commit from Bob, Dawn is locked out.
+To prevent this, when Charlie removes Bob, Charlie catches Dawn up on the
+secrets from Bob that Dawn needs to stay in Charlie's group.
+
+Charlie does this by encrypting to Dawn's leaf key:
+
+```
+struct {
+    opaque destination_group_id<V>;   /* Charlie's group */
+    uint64 epoch;                     /* the epoch his commit leaves; 0 for a Welcome */
+    ImportPskId id;                   /* which import from Bob this is */
+    optional<ScopedSecret> scoped_secret;
+    optional<SlimLeafNode> leaf_node; /* Bob's leafNode, if the commit copied it */
+} CatchUpContent;
+```
+
+If Charlie's commit also copied Bob's leafNode, Charlie also needs to include the 
+leafNode for Dawn to compute the tree hash.
+We choose to encrypt to Dawn's leaf key rather than under the epoch secrets tree,
+so that Charlie shares this only with Dawn and not everyone in the epoch.
+
+This catch-up value only allows the holder of Dawn's leaf key, with the commit and access
+to the prior epoch, to enter the next epoch. It removes the causal dependency
+on a Bob commit which may no longer arrive.
+
+Dawn never encrypts to this leaf_node, so it is safe to take Charlie's word for it.
+
 Removing one's self is out of scope of this construction; it could e.g. be handled
 at the application layer.

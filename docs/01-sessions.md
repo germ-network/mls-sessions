@@ -40,3 +40,12 @@ We have to transmit commit objects in chunks.
 In a 1:1 session, we only enter that epoch to send
 once we've confirmed that the other party has received enough of the commit
 to apply it (the PQ ciphertext, the signature, and any new signature key).
+
+## Distributed Consistency
+
+Members process the same commit at different times and must agree on whether
+or not it's valid. So we have to separate dynamic outcomes and inputs like
+wall-clock from the adjudication of commits. 
+
+Those inputs get applied in assessing if a session remains validly connected
+to the credentials of each leaf.

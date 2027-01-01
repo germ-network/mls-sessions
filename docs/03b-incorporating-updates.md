@@ -119,14 +119,48 @@ A receiver looks up the PSK by seat and epoch and epoch_authenticator.
 A member may receive multiple broadcasts before incorporating. They only need
 to incorporate the secret from the newest broadcast.
 
+## Causal dependency
+
+What the export/import gives us is the property of **causal dependency**:
+you can only be in the epoch where a key was imported, if you were also in
+the epoch where the key was exported from.
+
+This means that commits have to be processed in this order too. 
+
+We do allow for rescinding this dependency after the commit is created, e.g.
+if we remove the user whose epoch it depends on, and we can't rely on them to
+complete delivery of their commit.
+
+### Data dependencies
+
+With SlimMLS, we also have a dependency of commits on the ciphertext and any new
+signature keys.
+
+MLS metadata helps us resolve these dependencies - both the groupId and epoch of a message
+and the PSK ID's in a commit or Welcome. As does the SlimMLS references to large objects.
+
 ## Ratcheting Distributed State
 Receipt of this secret-incorporating commit ack's receipt of the source epoch.
-It's each sender's responsibility to track which commits of theirs haven't
+It's each sender's responsibility to track which commits and welcomes of theirs haven't
 yet been ack'd and to keep sending them until ack'd.
 
 Since the KEM key is packaged separately from the commit, the sender can stop
 sending it to a recipient when the recipient has returned a commit that has copied
 that KEM key (or a newer one) with a LeafReplacement (or LeafAdd).
+
+
+## Deleting keys
+
+A member who is slow to ack holds back everyone else:
+
+- Alice has to keep the private key of each of her leafNodes until every other
+  member has copied a newer one in their sending group.
+- To facilitate removal, Alice has to keep secrets she imported into her own group
+  until she's sure that no one else needs a catch-up for removing the source of
+  that secret
+
+This motivates removing members who haven't incorporated broadcasts in a timely
+manner.
 
 ## Creating a sending group from copied leaves
 

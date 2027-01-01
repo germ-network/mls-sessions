@@ -6,9 +6,7 @@ like PQ keys and ciphertexts.
 
 ## Header encryption
 
-The outer envelope is an AEAD ciphertext, encrypted under a header key
-exported from the MLS epoch the sender is sending in. We use
-the AEAD of the corresponding MLS suite.
+The outer envelope is an AEAD ciphertext. We use the AEAD of the corresponding MLS suite.
 
 ```
     struct {
@@ -26,9 +24,16 @@ header_key(sender) = ExpandWithLabel(header_secret, "header key",
                                      sender_leaf_index, AEAD.Nk)
 ```
 
-In a 1:1 group, use of a header key from an epoch is the first confirmation that the sender
-has entered that epoch. An envelope carrying chunks of a commit necessarily has
-to use the header key of the epoch that commit leaves.
+In a 1:1 group, the envelope is encrypted under a header key
+exported from the MLS epoch the sender is sending in. 
+Use of a header key from an epoch is the first confirmation that the sender
+has entered that epoch. 
+
+In a sending group, the owner encrypts the envelope under a header key of the
+newest epoch the recipient has acknowledged (by importing from that epoch).
+This lets the recipient more easily distinguish between malformed wire
+objects, and ciphertexts encrypted to headers that it hasn't entered yet.
+
 
 ### The Welcome envelope
 
@@ -99,6 +104,7 @@ with the type of object it's from.
         kem_key(2),
         signature_key(3),
         ciphertext(4),       /* sending groups only */
+        catch_up(5),         /* sending groups only */
         (255)
     } ChunkedObject;
 
@@ -107,9 +113,14 @@ with the type of object it's from.
         ChunkedObject object;
         uint32 index;            /* ciphertext: the recipient's leaf index
                                     key: counts replacements
-                                    commit: 0 */
+                                    commit: 0,
+                                    catch_up: the removed seat
+                                   */
         uint32 object_length;
         uint32 first_index;      /* 0 to 65534 */
         opaque chunks<V>;        /* a whole number of 32-byte chunks */
     } ChunkRun;
 ```
+
+A catch-up for a Welcome is sent whole, like the wrapped Welcome, inside an outer 
+HPKE encryption.
